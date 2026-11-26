@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import Logo from "../../assets/Logo.png";
 import { useStyle } from "../../components/ui/Style";
 import { useAuth } from "../../contexts/useAuth";
 import api from "../../lib/api";
@@ -55,7 +54,7 @@ function SignInPage() {
     <section className={`flex min-h-screen items-center justify-center px-6 pb-16 pt-32 ${style.secondaryBg}`}>
       <div className={`w-full max-w-md rounded-2xl border p-8 sm:p-10 ${style.card}`}>
         <div className="text-center">
-          <img src={Logo} alt="Applora Logo" className="mx-auto h-10 w-10" />
+          <img src="/applora-logo.png" alt="Applora Logo" className="mx-auto h-10 w-10" />
 
           <h1 className={`mt-6 text-3xl font-bold ${style.headingText}`}>
             Welcome Back

@@ -3,7 +3,6 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
-import Logo from "../../assets/Logo.png";
 import { useStyle } from "../../components/ui/Style";
 import api from "../../lib/api";
 
@@ -85,7 +84,7 @@ function SignUpPage() {
       >
         <div className="text-center">
           <img
-            src={Logo}
+            src="/applora-logo.png"
             alt="Applora Logo"
             className="mx-auto h-10 w-10"
           />

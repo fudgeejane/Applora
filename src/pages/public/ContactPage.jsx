@@ -3,6 +3,7 @@ import { useState } from "react";
 import { LoaderCircle, MessageCircle } from "lucide-react";
 import toast from "react-hot-toast";
 import { useStyle } from "../../components/ui/Style";
+import Breadcrumbs from "../../components/public/Breadcrumbs";
 import api from "../../lib/api";
 
 function ContactPage() {
@@ -45,7 +46,7 @@ function ContactPage() {
     <section className={`min-h-screen px-6 pb-20 pt-30 ${style.primaryBg}`}>
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
-
+          <Breadcrumbs label="Contact" />
           <h1 className={`mt-5 text-4xl font-bold ${style.headingText}`}>
             Contact Us
           </h1>

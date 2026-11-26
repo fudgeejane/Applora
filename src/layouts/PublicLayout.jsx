@@ -11,7 +11,6 @@ import {
 
 import { useDarkMode } from "../components/ui/useDarkMode";
 import { useStyle } from "../components/ui/Style";
-import Logo from "../assets/Logo.png";
 
 function PublicLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -40,7 +39,7 @@ function PublicLayout() {
             onClick={closeMenus}
             className="flex items-center gap-2"
           >
-              <img src={Logo} alt="Applora Logo" className="h-6 w-6" />
+              <img src="/applora-logo.png" alt="Applora Logo" className="h-6 w-6" />
 
             <span className="text-xl font-bold tracking-tight">
               Applora
@@ -270,7 +269,7 @@ function PublicLayout() {
 
             <div>
               <Link to="/" className="flex items-center gap-2">
-                  <img src={Logo} alt="Applora Logo" className="h-6 w-6" />
+                  <img src="/applora-logo.png" alt="Applora Logo" className="h-6 w-6" />
                 <span className="text-xl font-bold">Applora</span>
               </Link>
 

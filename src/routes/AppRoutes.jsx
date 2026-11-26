@@ -1,5 +1,8 @@
 
+import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
+import SeoHead from "../components/public/SeoHead";
+import LoadingPage from "../components/LoadingPage";
 
 
 // LAYOUTS
@@ -7,28 +10,28 @@ import PublicLayout from "../layouts/PublicLayout";
 import PrivateLayout from "../layouts/PrivateLayout";
 
 // PRIVATE PAGES
-import DashboardPage from "../pages/app/DashboardPage";
-import ApplicationsPage from "../pages/app/ApplicationsPage";
-import ApplicationDetailsPage from "../pages/app/ApplicationDetailsPage";
-import ResumePage from "../pages/app/ResumePage";
-import ResumeAnalyzerPage from "../pages/app/ResumeAnalyzerPage";
-import InterviewsPage from "../pages/app/InterviewsPage";
-import ChatBotPage from "../pages/app/ChatBotPage";
-import SettingsPage from "../pages/app/SettingsPage"; 
-import HelpCenterPage from "../pages/app/HelpCenterPage";
+const DashboardPage = lazy(() => import("../pages/app/DashboardPage"));
+const ApplicationsPage = lazy(() => import("../pages/app/ApplicationsPage"));
+const ApplicationDetailsPage = lazy(() => import("../pages/app/ApplicationDetailsPage"));
+const ResumePage = lazy(() => import("../pages/app/ResumePage"));
+const ResumeAnalyzerPage = lazy(() => import("../pages/app/ResumeAnalyzerPage"));
+const InterviewsPage = lazy(() => import("../pages/app/InterviewsPage"));
+const ChatBotPage = lazy(() => import("../pages/app/ChatBotPage"));
+const SettingsPage = lazy(() => import("../pages/app/SettingsPage"));
+const HelpCenterPage = lazy(() => import("../pages/app/HelpCenterPage"));
 
 // PUBLIC PAGES
-import LandingPage from "../pages/public/LandingPage";
-import ContactPage from "../pages/public/ContactPage";
-import TermsPage from "../pages/public/TermsPage";
-import PrivacyPage from "../pages/public/PrivacyPage";
-import SignInPage from "../pages/public/SignInPage";
-import SignUpPage from "../pages/public/SignUpPage";
+const LandingPage = lazy(() => import("../pages/public/LandingPage"));
+const ContactPage = lazy(() => import("../pages/public/ContactPage"));
+const TermsPage = lazy(() => import("../pages/public/TermsPage"));
+const PrivacyPage = lazy(() => import("../pages/public/PrivacyPage"));
+const SignInPage = lazy(() => import("../pages/public/SignInPage"));
+const SignUpPage = lazy(() => import("../pages/public/SignUpPage"));
 
 // AUTH PAGES
-import VerifyEmail from "../pages/auth/VerifyEmail";
-import CompleteProfile from "../pages/auth/CompleteProfile";
-import PasswordResetPage from "../pages/auth/PasswordResetPage";
+const VerifyEmail = lazy(() => import("../pages/auth/VerifyEmail"));
+const CompleteProfile = lazy(() => import("../pages/auth/CompleteProfile"));
+const PasswordResetPage = lazy(() => import("../pages/auth/PasswordResetPage"));
 
 import {
   GuestRoute,
@@ -52,50 +55,55 @@ function NotFoundPage() {
 
 function AppRoutes() {
   return (
-    <Routes>
-      <Route path="/forgot-password" element={<PasswordResetPage />} />
-      <Route path="/reset-password" element={<PasswordResetPage />} />
+    <>
+      <SeoHead />
+      <Suspense fallback={<LoadingPage />}>
+        <Routes>
+          <Route path="/forgot-password" element={<PasswordResetPage />} />
+          <Route path="/reset-password" element={<PasswordResetPage />} />
 
-      {/* Logged-out users only */}
-      <Route element={<GuestRoute />}>
-        <Route element={<PublicLayout />}>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/terms" element={<TermsPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="/signin" element={<SignInPage />} />
-          <Route path="/signup" element={<SignUpPage />} />
-        </Route>
+          {/* Logged-out users only */}
+          <Route element={<GuestRoute />}>
+            <Route element={<PublicLayout />}>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/signin" element={<SignInPage />} />
+              <Route path="/signup" element={<SignUpPage />} />
+            </Route>
 
-        <Route path="/verify-email" element={<VerifyEmail />} />
-      </Route>
+            <Route path="/verify-email" element={<VerifyEmail />} />
+          </Route>
 
-      {/* Logged-in users with incomplete profiles */}
-      <Route element={<ProfileRoute />}>
-        <Route
-          path="/complete-profile"
-          element={<CompleteProfile />}
-        />
-      </Route>
+          {/* Logged-in users with incomplete profiles */}
+          <Route element={<ProfileRoute />}>
+            <Route
+              path="/complete-profile"
+              element={<CompleteProfile />}
+            />
+          </Route>
 
-      {/* Logged-in users with completed profiles */}
-      <Route element={<ProtectedRoute />}>
-        <Route element={<PrivateLayout />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/applications" element={<ApplicationsPage />} />
-          <Route path="/applications/:applicationId" element={<ApplicationDetailsPage />} />
-          <Route path="/resume" element={<ResumePage />} />
-          <Route path="/resume/analyzer" element={<ResumeAnalyzerPage />} />
-          <Route path="/interviews" element={<InterviewsPage />} />
-          <Route path="/lumi-assists" element={<ChatBotPage />} />
-          <Route path="/ai-assistant" element={<Navigate to="/lumi-assists" replace />} />
-          <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/help-center" element={<HelpCenterPage />} />
-        </Route>
-      </Route>
+          {/* Logged-in users with completed profiles */}
+          <Route element={<ProtectedRoute />}>
+            <Route element={<PrivateLayout />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/applications" element={<ApplicationsPage />} />
+              <Route path="/applications/:applicationId" element={<ApplicationDetailsPage />} />
+              <Route path="/resume" element={<ResumePage />} />
+              <Route path="/resume/analyzer" element={<ResumeAnalyzerPage />} />
+              <Route path="/interviews" element={<InterviewsPage />} />
+              <Route path="/lumi-assists" element={<ChatBotPage />} />
+              <Route path="/ai-assistant" element={<Navigate to="/lumi-assists" replace />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/help-center" element={<HelpCenterPage />} />
+            </Route>
+          </Route>
 
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </>
   );
 }
 

@@ -27,7 +27,7 @@ function LandingPage() {
   const features = [
     {
       icon: BriefcaseBusiness,
-      title: "Application Tracker",
+      title: "Job Application Tracker",
       description:
         "Organize your job applications and monitor every stage of your job search.",
     },
@@ -119,10 +119,8 @@ function LandingPage() {
             <h1
               className={`max-w-2xl text-4xl font-bold text-center tracking-tight sm:text-5xl md:text-6xl xl:text-7xl ${style.headingText}`}
             >
-              Take control of your{" "}
-              <span className="text-blue-600">
-                career journey.
-              </span>
+              Organize your job search with{" "}
+              <span className="text-blue-600">Applora.</span>
             </h1>
 
             <p

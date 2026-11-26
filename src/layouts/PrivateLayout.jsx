@@ -24,8 +24,6 @@ import { useAuth } from "../contexts/useAuth";
 import { ResumeAnalysisProvider } from "../contexts/ResumeAnalysisContext.jsx";
 import api from "../lib/api";
 
-import Logo from "../assets/Logo.png";
-
 function PrivateLayout() {
   const style = useStyle();
   const { isDarkMode, toggleDarkMode } = useDarkMode();
@@ -168,7 +166,7 @@ function PrivateLayout() {
               }`}
             >
               <img
-                src={Logo}
+                src="/applora-logo.png"
                 alt="Applora"
                 className="block h-8 w-8 min-h-8 min-w-8 shrink-0 rounded-lg object-contain"
               />
