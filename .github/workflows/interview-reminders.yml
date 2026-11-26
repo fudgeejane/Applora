@@ -15,13 +15,9 @@ jobs:
     steps:
       - name: Trigger reminder sweep
         env:
-          INTERVIEW_REMINDER_URL: ${{ vars.INTERVIEW_REMINDER_URL }}
+          INTERVIEW_REMINDER_URL: ${{ vars.INTERVIEW_REMINDER_URL || 'https://applora-8wpe.vercel.app/api/cron/interview-reminders' }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          if [[ -z "$INTERVIEW_REMINDER_URL" ]]; then
-            echo "::error::Set the INTERVIEW_REMINDER_URL Actions variable to the deployed reminder endpoint."
-            exit 1
-          fi
           if [[ -z "$CRON_SECRET" ]]; then
             echo "::error::Set the CRON_SECRET Actions secret to match the server environment."
             exit 1
